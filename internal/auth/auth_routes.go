@@ -1,4 +1,4 @@
-package usuario
+package auth
 
 import (
 	"github.com/gin-gonic/gin"
@@ -7,5 +7,7 @@ import (
 func RegisterRoutes(router *gin.Engine){
 
 	router.GET("/usuarios",Listar)
+	router.GET("/login",Login)
+	router.GET("/auth/create",Create)
 	
 }

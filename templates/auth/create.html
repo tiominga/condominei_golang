@@ -1,0 +1,157 @@
+
+{{define "auth/create.html"}}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crie sua conta no condominei.">
+    <title>Criar conta - condominei</title>
+
+    <link rel="stylesheet" href="/static/css/auth/create.css">
+</head>
+
+<body>
+
+<div class="condominei-auth condominei-signup">
+
+    <div class="condominei-auth__card">
+
+        <!-- Painel esquerdo -->
+        <section class="condominei-auth__welcome">
+
+            <a class="condominei-auth__brand" href="/">
+                <span class="condominei-auth__brand-mark">C</span>
+                <span>condominei</span>
+            </a>
+
+            <div class="condominei-auth__welcome-content">
+
+                <span class="condominei-auth__eyebrow">
+                    GESTÃO MAIS SIMPLES
+                </span>
+
+                <h1>
+                    Tudo começa<br>
+                    <strong>por aqui.</strong>
+                </h1>
+
+                <p>
+                    Crie sua conta e tenha uma gestão mais organizada
+                    e prática para o seu condomínio.
+                </p>
+
+            </div>
+
+            <div class="condominei-auth__welcome-footer">
+                Organização sem complicação.
+            </div>
+
+        </section>
+
+        <!-- Painel direito -->
+        <section class="condominei-auth__form-area">
+
+            <div class="condominei-auth__form-content">
+
+                <div class="condominei-auth__mobile-brand">
+                    <span class="condominei-auth__brand-mark">C</span>
+                    <strong>condominei</strong>
+                </div>
+
+                <span class="condominei-auth__form-eyebrow">
+                    CRIE SUA CONTA
+                </span>
+
+                <h2>Criar cadastro</h2>
+
+                <p class="condominei-auth__subtitle">
+                    Preencha seus dados para começar.
+                </p>
+
+                {{if .Erro}}
+                    <div class="condominei-auth__errors">
+                        {{.Erro}}
+                    </div>
+                {{end}}
+
+                <form method="POST" action="/signup">
+
+                    <div class="condominei-auth__field">
+                        <label for="nome">Nome completo</label>
+                        <input
+                            type="text"
+                            id="nome"
+                            name="nome"
+                            placeholder="Digite seu nome completo"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="condominei-auth__field">
+                        <label for="email">E-mail</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="seu@email.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="condominei-auth__field">
+                        <label for="senha">Senha</label>
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Crie uma senha"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <div class="condominei-auth__field">
+                        <label for="confirmar_senha">Confirmar senha</label>
+                        <input
+                            type="password"
+                            id="confirmar_senha"
+                            name="confirmar_senha"
+                            placeholder="Digite novamente sua senha"
+                            autocomplete="new-password"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit">
+                        Criar minha conta
+                    </button>
+
+                </form>
+
+                <p class="condominei-auth__signup">
+                    Já tem uma conta?
+                    <a href="/login">Entrar</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <p class="condominei-auth__copyright">
+        © <span id="year"></span> condominei. Todos os direitos reservados.
+    </p>
+
+</div>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
+{{end}}

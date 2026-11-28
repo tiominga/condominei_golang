@@ -1,8 +1,8 @@
 package main
 
 import (
+	"condominei/internal/auth"
 	"condominei/internal/home"
-	"condominei/internal/usuario"
 
 	"github.com/gin-gonic/gin"
 )
@@ -17,8 +17,8 @@ func main(){
 	router.Static("/static", "./static")
 
 	home.RegisterRoutes(router)
-	usuario.RegisterRoutes(router)
+	auth.RegisterRoutes(router)
 
-	router.Run(":8002")
+	router.Run(":8000")
 
 }

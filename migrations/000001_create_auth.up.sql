@@ -1,4 +1,4 @@
-CREATE TABLE usuarios (
+CREATE TABLE auth (
     id BIGINT UNSIGNED NOT NULL PRIMARY KEY AUTO_INCREMENT,
     email varchar(150) NOT NULL UNIQUE,
     senha varchar(255) NOT NULL,

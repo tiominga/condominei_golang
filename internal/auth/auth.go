@@ -1,4 +1,4 @@
-package usuario
+package auth
 
 import (
 	"errors"
@@ -7,7 +7,7 @@ import (
 	"time"
 )
 
-type Usuario struct {
+type Auth struct {
     ID        uint64
     Email     string
     Senha     string
@@ -16,32 +16,29 @@ type Usuario struct {
     UpdatedAt time.Time
 }
 
-func (u Usuario) Validar() error {
-	if strings.TrimSpace(u.Email) == "" {
+func (a Auth) Validar() error {
+	if strings.TrimSpace(a.Email) == "" {
 		return errors.New("o e-mail é obrigatório")
 	}
 
-	if _, err := mail.ParseAddress(u.Email); err != nil {
+	if _, err := mail.ParseAddress(a.Email); err != nil {
 		return errors.New("o e-mail informado é inválido")
 	}
 
-	if strings.TrimSpace(u.Senha) == "" {
+	if strings.TrimSpace(a.Senha) == "" {
 		return errors.New("a senha é obrigatória")
 	}
 
-	if len(u.Senha) < 8 {
+	if len(a.Senha) < 8 {
 		return errors.New("a senha deve ter pelo menos 8 caracteres")
 	}
 
-	if u.Status != 0 && u.Status != 1 {
+	if a.Status != 0 && a.Status != 1 {
 		return errors.New("status inválido")
 	}
 
 	return nil
 }
 
-func (u Usuario) BemVindo() string {
 
-	return "Bem vindo " + u.Email
 
-} 

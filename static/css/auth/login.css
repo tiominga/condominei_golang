@@ -1,0 +1,364 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #5367e8;
+    --primary-dark: #4054d4;
+    --text: #20243a;
+    --muted: #777d91;
+    --border: #e5e8f0;
+    --background: #f4f6fb;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.condominei-auth {
+    min-height: 100vh;
+    padding: 45px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.condominei-auth__card {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 65px rgba(35, 48, 100, 0.09);
+}
+
+/* Painel esquerdo */
+
+.condominei-auth__welcome {
+    position: relative;
+    padding: 45px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #fff;
+    background: linear-gradient(145deg, #5367e8 0%, #4053c7 100%);
+    overflow: hidden;
+}
+
+.condominei-auth__welcome::before {
+    content: "";
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 50%;
+    right: -190px;
+    bottom: -130px;
+}
+
+.condominei-auth__welcome::after {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    right: -125px;
+    bottom: -65px;
+}
+
+.condominei-auth__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.condominei-auth__brand-mark {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    background: #fff;
+    color: var(--primary);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.condominei-auth__welcome-content {
+    position: relative;
+    z-index: 1;
+    margin-top: -15px;
+}
+
+.condominei-auth__eyebrow {
+    display: inline-block;
+    margin-bottom: 22px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.condominei-auth__welcome-content h1 {
+    margin-bottom: 22px;
+    font-size: 37px;
+    line-height: 1.2;
+    font-weight: 500;
+    letter-spacing: -1.4px;
+}
+
+.condominei-auth__welcome-content h1 strong {
+    font-weight: 800;
+}
+
+.condominei-auth__welcome-content p {
+    max-width: 340px;
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.condominei-auth__welcome-footer {
+    position: relative;
+    z-index: 1;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Formulário direito */
+
+.condominei-auth__form-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 65px;
+}
+
+.condominei-auth__form-content {
+    width: 100%;
+    max-width: 365px;
+}
+
+.condominei-auth__mobile-brand {
+    display: none;
+}
+
+.condominei-auth__form-eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.condominei-auth__form-content h2 {
+    margin-bottom: 10px;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text);
+}
+
+.condominei-auth__subtitle {
+    margin-bottom: 35px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Campos */
+
+.condominei-auth__form-group {
+    margin-bottom: 22px;
+}
+
+.condominei-auth__form-group label {
+    display: block;
+    margin-bottom: 9px;
+    color: #34394e;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.condominei-auth__form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.condominei-auth__form-group input::placeholder {
+    color: #aab0c0;
+}
+
+.condominei-auth__form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(83, 103, 232, 0.12);
+}
+
+/* Links e botão */
+
+.condominei-auth__form-links {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -8px;
+    margin-bottom: 25px;
+}
+
+.condominei-auth__form-links a {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.condominei-auth__form-links a:hover {
+    text-decoration: underline;
+}
+
+.condominei-auth__button {
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.condominei-auth__button:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+}
+
+/* Mensagens */
+
+.condominei-auth__error {
+    margin-bottom: 22px;
+    padding: 12px 14px;
+    border: 1px solid #f2caca;
+    border-radius: 8px;
+    background: #fff2f2;
+    color: #c03939;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.condominei-auth__signup {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+.condominei-auth__signup a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.condominei-auth__signup a:hover {
+    text-decoration: underline;
+}
+
+/* Rodapé */
+
+.condominei-auth__copyright {
+    margin-top: 25px;
+    color: #969bad;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Responsividade */
+
+@media (max-width: 850px) {
+    .condominei-auth__card {
+        max-width: 620px;
+        grid-template-columns: 1fr;
+    }
+
+    .condominei-auth__welcome {
+        display: none;
+    }
+
+    .condominei-auth__form-area {
+        padding: 55px 45px;
+    }
+
+    .condominei-auth__mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 45px;
+        color: var(--text);
+        font-size: 20px;
+    }
+
+    .condominei-auth__mobile-brand .condominei-auth__brand-mark {
+        background: var(--primary);
+        color: #fff;
+    }
+}
+
+@media (max-width: 480px) {
+    .condominei-auth {
+        padding: 20px 14px;
+    }
+
+    .condominei-auth__card {
+        min-height: auto;
+        border-radius: 14px;
+    }
+
+    .condominei-auth__form-area {
+        padding: 35px 24px;
+    }
+
+    .condominei-auth__mobile-brand {
+        margin-bottom: 38px;
+    }
+
+    .condominei-auth__form-content h2 {
+        font-size: 26px;
+    }
+
+    .condominei-auth__subtitle {
+        margin-bottom: 28px;
+    }
+
+    .condominei-auth__copyright {
+        line-height: 1.6;
+    }
+}

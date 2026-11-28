@@ -1,0 +1,132 @@
+{{define "auth/login.html"}}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Acesse a plataforma condominei.">
+    <title>Entrar — condominei</title>
+
+    <link rel="stylesheet" href="/static/css/auth/login.css">
+</head>
+
+<body>
+
+    <main class="condominei-auth">
+        <div class="condominei-auth__card">
+
+            <!-- Painel esquerdo -->
+            <section class="condominei-auth__welcome">
+
+                <a class="condominei-auth__brand" href="/" aria-label="condominei - início">
+                    <span class="condominei-auth__brand-mark">C</span>
+                    <span>condominei</span>
+                </a>
+
+                <div class="condominei-auth__welcome-content">
+                    <span class="condominei-auth__eyebrow">GESTÃO MAIS SIMPLES</span>
+
+                    <h1>
+                        Seu condomínio,<br>
+                        <strong>mais organizado.</strong>
+                    </h1>
+
+                    <p>
+                        Entre na plataforma e acompanhe as informações do seu
+                        condomínio em um só lugar.
+                    </p>
+                </div>
+
+                <div class="condominei-auth__welcome-footer">
+                    Organização sem complicação.
+                </div>
+
+            </section>
+
+            <!-- Formulário direito -->
+            <section class="condominei-auth__form-area">
+                <div class="condominei-auth__form-content">
+
+                    <div class="condominei-auth__mobile-brand">
+                        <span class="condominei-auth__brand-mark">C</span>
+                        <strong>condominei</strong>
+                    </div>
+
+                    <span class="condominei-auth__form-eyebrow">
+                        BEM-VINDO DE VOLTA
+                    </span>
+
+                    <h2>Acesse sua conta</h2>
+
+                    <p class="condominei-auth__subtitle">
+                        Informe seus dados para entrar na plataforma.
+                    </p>
+
+                    {{if .Erro}}
+                        <div class="condominei-auth__error">
+                            {{.Erro}}
+                        </div>
+                    {{end}}
+
+                    <form method="POST" action="/login">
+
+                        <div class="condominei-auth__form-group">
+                            <label for="email">E-mail</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="seu@email.com"
+                                autocomplete="username"
+                                required
+                                autofocus
+                            >
+                        </div>
+
+                        <div class="condominei-auth__form-group">
+                            <label for="senha">Senha</label>
+                            <input
+                                type="password"
+                                id="senha"
+                                name="senha"
+                                placeholder="Digite sua senha"
+                                autocomplete="current-password"
+                                required
+                            >
+                        </div>
+
+                        <div class="condominei-auth__form-links">
+                            <a href="/auth/password-reset">
+                                Esqueci minha senha
+                            </a>
+                        </div>
+
+                        <button type="submit" class="condominei-auth__button">
+                            Entrar na plataforma
+                        </button>
+
+                    </form>
+
+                    <p class="condominei-auth__signup">
+                        Não tem uma conta?
+                        <a href="/auth/create">Clique aqui</a>
+                    </p>
+
+                </div>
+            </section>
+
+        </div>
+
+        <p class="condominei-auth__copyright">
+            © <span id="year"></span> condominei. Todos os direitos reservados.
+        </p>
+
+    </main>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
+{{end}}

@@ -1,0 +1,1 @@
+ALTER TABLE auth ADD COLUMN nome varchar(100) AFTER id;

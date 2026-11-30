@@ -5,38 +5,42 @@ import (
 )
 
 
-func Valido(a Auth) error{
+func Valido(a *Auth) error{
 
 	return a.Validar()
 }
 
-func CriarSenha(a Auth) error {
+func CriarSenha(a *Auth) error {
 
-	hash, err := bcrypt.GenerateFromPassword(
-        []byte(a.Senha),
-        bcrypt.DefaultCost,
-    )
+	hash, err := bcrypt.GenerateFromPassword([]byte(a.Senha), bcrypt.DefaultCost)
 
-    if err != nil {
-		a.Senha = string(hash)
+    if err != nil {		
         return err
     }
 
+	a.Senha = string(hash)
+
+	return nil
+
 } 
 
-func Cadastrar(a Auth) error{
+func Insert(a *Auth) error{
+	
+	err_valido := Valido(a)
 
-	var eh_valido error
+	if err_valido != nil{
 
-	eh_valido = Valido(a)
+		return err_valido
+	}
+	
+	err_cria_senha := CriarSenha(a)
 
-	if eh_valido == nil{
+	if err_cria_senha != nil{
 
-		CriarSenha(a)
-		
-
+		return err_cria_senha
 
 	}
 
+	return nil
 
 }

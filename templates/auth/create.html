@@ -1,5 +1,10 @@
 
 {{define "auth/create.html"}}
+
+{{if .Mensagem}}
+    <div>{{.Mensagem}}</div>
+{{end}}
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -75,7 +80,7 @@
                     </div>
                 {{end}}
 
-                <form method="POST" action="/signup">
+                <form method="POST" action="/auth/create">
 
                     <div class="condominei-auth__field">
                         <label for="nome">Nome completo</label>

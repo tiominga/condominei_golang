@@ -14,7 +14,9 @@ import (
 func main(){
 
 	db := Conn()
-	defer db.Close()
+	defer db.Close()	
+
+	authRepo := auth.NewAuthRepository(db)  //envie o db para a rota
 	
 	router := gin.Default()
 
@@ -23,7 +25,7 @@ func main(){
 	router.Static("/static", "./static")
 
 	home.RegisterRoutes(router)
-	auth.RegisterRoutes(router)
+	auth.RegisterRoutes(router,authRepo)
 
 	router.Run(":8000")
 

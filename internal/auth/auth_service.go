@@ -24,7 +24,8 @@ func CriarSenha(a *Auth) error {
 
 } 
 
-func Insert(a *Auth) error{
+func Insert(repo *AuthRepository, a *Auth) error {
+
 	
 	err_valido := Valido(a)
 
@@ -38,6 +39,14 @@ func Insert(a *Auth) error{
 	if err_cria_senha != nil{
 
 		return err_cria_senha
+
+	}
+
+	err_efetivou := repo.Create(a)
+
+	if err_efetivou != nil{
+
+		return err_efetivou
 
 	}
 

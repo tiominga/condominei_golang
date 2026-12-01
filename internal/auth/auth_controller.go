@@ -26,8 +26,7 @@ func Create(c *gin.Context){
 }
 
 
-
-func AddUser(c *gin.Context){
+func AddUser(c *gin.Context, repo *AuthRepository) {
 
 	stc_auth := &Auth{
 
@@ -50,7 +49,7 @@ func AddUser(c *gin.Context){
 
 	}
 
-	err := Insert(stc_auth)
+	err := Insert(repo, stc_auth)
 
 	if err != nil{
 

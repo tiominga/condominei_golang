@@ -11,35 +11,32 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 )
 
-func main(){
-
+func main() {
 	db := Conn()
-	defer db.Close()	
+	defer db.Close()
 
-	
-	
 	router := gin.Default()
-
 	router.LoadHTMLGlob("templates/**/*.html")
-
 	router.Static("/static", "./static")
 
-	authRepo := auth.NewAuthRepository(db)  
-	auth.RegisterRoutes(router,authRepo) //envie o db para a rota
+	// Monta as dependências do Auth
+	authRepo := auth.NewAuthRepository(db)
+	authService := auth.NewAuthService(authRepo)
+	authHandler := auth.NewAuthHandler(authService)
+
+	// Registra as rotas
+	auth.RegisterRoutes(router, authHandler)
 
 	home.RegisterRoutes(router)
-	
 
 	router.Run(":8000")
-
 }
 
 func Conn() *sql.DB {
-	
-	db, err := database.Connect() //chama de internal/database/connection usando o .env
+	db, err := database.Connect()
 	if err != nil {
 		log.Fatal(err)
 	}
+
 	return db
 }
-

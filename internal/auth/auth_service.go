@@ -4,72 +4,46 @@ import (
 	"golang.org/x/crypto/bcrypt"
 )
 
+type AuthService struct {
+	repo *AuthRepository
+}
 
-func Valido(a *Auth) error{
+func NewAuthService(repo *AuthRepository) *AuthService {
+	return &AuthService{
+		repo: repo,
+	}
+}
 
+func Valido(a *Auth) error {
 	return a.ValidarAuth()
 }
-	
 
 func CriptografaSenha(a *Auth) error {
+	hash, err := bcrypt.GenerateFromPassword(
+		[]byte(a.Senha),
+		bcrypt.DefaultCost,
+	)
 
-	hash, err := bcrypt.GenerateFromPassword([]byte(a.Senha), bcrypt.DefaultCost)
-
-    if err != nil {		
-        return err
-    }
+	if err != nil {
+		return err
+	}
 
 	a.Senha = string(hash)
-
 	return nil
-
-} 
-
-func Insert(repo *AuthRepository, a *Auth) error {
-
-	
-	err_valido := Valido(a)
-
-	if err_valido != nil{
-
-		return err_valido
-	}
-	
-	err_cria_senha := CriptografaSenha(a)
-
-	if err_cria_senha != nil{
-
-		return err_cria_senha
-
-	}
-
-	err_efetivou := repo.Create(a)
-
-	if err_efetivou != nil{
-
-		return err_efetivou
-
-	}
-
-	return nil
-
 }
 
-func ServLogin(repo *AuthRepository, a *Auth) error {
+func (s *AuthService) Insert(a *Auth) error {
+	if err := Valido(a); err != nil {
+		return err
+	}
 
-	
+	if err := CriptografaSenha(a); err != nil {
+		return err
+	}
 
-	err_logou := repo.AuthLogin(a)
-
-	if err_logou != nil{
-		return err_logou
-	}	
-
-	return nil
-
+	return s.repo.Create(a)
 }
 
-
-
-
-
+func (s *AuthService) ServLogin(a *Auth) error {
+	return s.repo.AuthLogin(a)
+}

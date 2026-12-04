@@ -3,7 +3,6 @@ package auth
 import (
 	"database/sql"
 	"errors"
-	"fmt"
 
 	"golang.org/x/crypto/bcrypt"
 )
@@ -69,7 +68,7 @@ func (r *AuthRepository) AuthLogin(a *Auth) error {
 
 	}
 
-	fmt.Println(a.Senha," ",a.SenhaBanco)
+	//fmt.Println(a.Senha," ",a.SenhaBanco)
 
 	err = bcrypt.CompareHashAndPassword(		
 

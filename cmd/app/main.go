@@ -16,7 +16,7 @@ func main(){
 	db := Conn()
 	defer db.Close()	
 
-	authRepo := auth.NewAuthRepository(db)  //envie o db para a rota
+	
 	
 	router := gin.Default()
 
@@ -24,8 +24,11 @@ func main(){
 
 	router.Static("/static", "./static")
 
+	authRepo := auth.NewAuthRepository(db)  
+	auth.RegisterRoutes(router,authRepo) //envie o db para a rota
+
 	home.RegisterRoutes(router)
-	auth.RegisterRoutes(router,authRepo)
+	
 
 	router.Run(":8000")
 
@@ -39,3 +42,4 @@ func Conn() *sql.DB {
 	}
 	return db
 }
+

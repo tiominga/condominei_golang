@@ -1,4 +1,9 @@
 {{define "auth/login.html"}}
+
+{{if .Mensagem}}
+    <div>{{.Mensagem}}</div>
+{{end}}
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -68,7 +73,7 @@
                         </div>
                     {{end}}
 
-                    <form method="POST" action="/login">
+                    <form method="POST" action="/auth/login">
 
                         <div class="condominei-auth__form-group">
                             <label for="email">E-mail</label>

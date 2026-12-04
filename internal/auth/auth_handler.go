@@ -71,3 +71,35 @@ func AddUser(c *gin.Context, repo *AuthRepository) {
 	})
 }
 
+
+func HandLogin (c *gin.Context,repo *AuthRepository){
+
+	stc_auth := &Auth{
+
+		Email: c.PostForm("email"),
+		Senha: c.PostForm("senha"),
+	}
+
+	err := ServLogin(repo,stc_auth)
+
+	if err != nil{
+
+		c.HTML(400,"auth/login.html",gin.H{
+
+			"Mensagem": "Email ou senha inválidos.",
+
+		})
+
+		return
+
+	}
+
+	c.HTML(200,"/auth/login.html",gin.H{
+
+		"Mensagem":"Login encontrado",
+
+	})
+
+}
+
+

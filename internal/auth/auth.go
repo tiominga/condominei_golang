@@ -12,12 +12,13 @@ type Auth struct {
 	Nome 	  string	
     Email     string
     Senha     string
-    Status    int
+	SenhaBanco string
+    Status    int	
     CreatedAt time.Time
     UpdatedAt time.Time
 }
 
-func (a Auth) Validar() error {
+func (a Auth) ValidarAuth() error {
 	if strings.TrimSpace(a.Email) == "" {
 		return errors.New("o e-mail é obrigatório")
 	}

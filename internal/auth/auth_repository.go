@@ -1,14 +1,21 @@
 package auth
 
-import "database/sql"
+import (
+	"database/sql"
+	"errors"
+	"fmt"
 
-type AuthRepository struct { //crai uma structure chamada authRepository
+	"golang.org/x/crypto/bcrypt"
+)
+
+type AuthRepository struct { //cria uma structure chamada authRepository
 	db *sql.DB //db está na main.go com as conf. do banco
 }
 
-func NewAuthRepository(db *sql.DB) *AuthRepository { //instancia AuthRepository
-	return &AuthRepository{db: db} //retorna um ponteiro para AuthRepository
+func NewAuthRepository(conexao *sql.DB) *AuthRepository { //instancia AuthRepository
+	return &AuthRepository{db: conexao} //retorna um ponteiro para AuthRepository
 }
+
 
 
 
@@ -32,4 +39,52 @@ func (r *AuthRepository) Create(a *Auth) error {
 
 	a.ID = uint64(id)
 	return nil
+}
+
+func (r *AuthRepository) SenhaBancoNaStruct(a *Auth) error {
+
+	err := r.db.QueryRow(
+
+		`SELECT senha FROM auth WHERE email = ?`,
+		a.Email, 
+	).Scan(&a.SenhaBanco)
+
+	if err != nil{
+
+		return err
+
+	}
+
+	return nil
+
+}
+
+func (r *AuthRepository) AuthLogin(a *Auth) error {
+	
+	err := r.SenhaBancoNaStruct(a)
+
+	if err != nil {
+
+		return err
+
+	}
+
+	fmt.Println(a.Senha," ",a.SenhaBanco)
+
+	err = bcrypt.CompareHashAndPassword(		
+
+		[]byte(a.SenhaBanco), 
+		[]byte(a.Senha),
+
+	)
+
+	if err != nil{
+
+		return errors.New("Email ou senha não conferem.")
+
+	}
+
+	
+	return nil
+
 }

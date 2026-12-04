@@ -7,10 +7,11 @@ import (
 
 func Valido(a *Auth) error{
 
-	return a.Validar()
+	return a.ValidarAuth()
 }
+	
 
-func CriarSenha(a *Auth) error {
+func CriptografaSenha(a *Auth) error {
 
 	hash, err := bcrypt.GenerateFromPassword([]byte(a.Senha), bcrypt.DefaultCost)
 
@@ -34,7 +35,7 @@ func Insert(repo *AuthRepository, a *Auth) error {
 		return err_valido
 	}
 	
-	err_cria_senha := CriarSenha(a)
+	err_cria_senha := CriptografaSenha(a)
 
 	if err_cria_senha != nil{
 
@@ -53,3 +54,22 @@ func Insert(repo *AuthRepository, a *Auth) error {
 	return nil
 
 }
+
+func ServLogin(repo *AuthRepository, a *Auth) error {
+
+	
+
+	err_logou := repo.AuthLogin(a)
+
+	if err_logou != nil{
+		return err_logou
+	}	
+
+	return nil
+
+}
+
+
+
+
+

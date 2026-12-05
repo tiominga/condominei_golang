@@ -1,6 +1,8 @@
-package auth
+package handler
 
 import (
+	"condominei/internal/model"
+
 	"github.com/gin-gonic/gin"
 )
 
@@ -9,8 +11,8 @@ type AuthHandler struct {
 }
 
 type AuthUseCase interface {
-	Insert(a *Auth) error
-	ServLogin(a *Auth) error
+	Insert(a *model.Auth) error
+	ServLogin(a *model.Auth) error
 }
 
 func NewAuthHandler(service AuthUseCase) *AuthHandler {
@@ -34,7 +36,7 @@ func Create(c *gin.Context) {
 }
 
 func (h *AuthHandler) AddUser(c *gin.Context) {
-	stc_auth := &Auth{
+	stc_auth := &model.Auth{
 		Nome:  c.PostForm("nome"),
 		Email: c.PostForm("email"),
 		Senha: c.PostForm("senha"),
@@ -62,7 +64,7 @@ func (h *AuthHandler) AddUser(c *gin.Context) {
 }
 
 func (h *AuthHandler) HandLogin(c *gin.Context) {
-	stc_auth := &Auth{
+	stc_auth := &model.Auth{
 		Email: c.PostForm("email"),
 		Senha: c.PostForm("senha"),
 	}

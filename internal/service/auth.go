@@ -1,24 +1,27 @@
-package auth
+package service
 
 import (
+	"condominei/internal/model"
+	"condominei/internal/repository"
+
 	"golang.org/x/crypto/bcrypt"
 )
 
 type AuthService struct {
-	repo *AuthRepository
+	repo *repository.AuthRepository
 }
 
-func NewAuthService(repo *AuthRepository) *AuthService {
+func NewAuthService(repo *repository.AuthRepository) *AuthService {
 	return &AuthService{
 		repo: repo,
 	}
 }
 
-func Valido(a *Auth) error {
+func Valido(a *model.Auth) error {
 	return a.ValidarAuth()
 }
 
-func CriptografaSenha(a *Auth) error {
+func CriptografaSenha(a *model.Auth) error {
 	hash, err := bcrypt.GenerateFromPassword(
 		[]byte(a.Senha),
 		bcrypt.DefaultCost,
@@ -32,7 +35,7 @@ func CriptografaSenha(a *Auth) error {
 	return nil
 }
 
-func (s *AuthService) Insert(a *Auth) error {
+func (s *AuthService) Insert(a *model.Auth) error {
 	if err := Valido(a); err != nil {
 		return err
 	}
@@ -44,6 +47,6 @@ func (s *AuthService) Insert(a *Auth) error {
 	return s.repo.Create(a)
 }
 
-func (s *AuthService) ServLogin(a *Auth) error {
+func (s *AuthService) ServLogin(a *model.Auth) error {
 	return s.repo.AuthLogin(a)
 }

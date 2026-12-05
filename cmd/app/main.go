@@ -1,9 +1,8 @@
 package main
 
 import (
-	"condominei/internal/auth"
 	"condominei/internal/database"
-	"condominei/internal/home"
+	"condominei/internal/route"
 	"database/sql"
 	"log"
 
@@ -19,15 +18,8 @@ func main() {
 	router.LoadHTMLGlob("templates/**/*.html")
 	router.Static("/static", "./static")
 
-	// Monta as dependências do Auth
-	authRepo := auth.NewAuthRepository(db)
-	authService := auth.NewAuthService(authRepo)
-	authHandler := auth.NewAuthHandler(authService)
-
-	// Registra as rotas
-	auth.RegisterRoutes(router, authHandler)
-
-	home.RegisterRoutes(router)
+	// Centraliza todas as rotas (inclusive Auth e Home) dentro de internal/routes
+	route.RegisterRoutes(router, db)
 
 	router.Run(":8000")
 }

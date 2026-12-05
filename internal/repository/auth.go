@@ -1,6 +1,7 @@
-package auth
+package repository
 
 import (
+	"condominei/internal/model"
 	"database/sql"
 	"errors"
 
@@ -18,7 +19,7 @@ func NewAuthRepository(conexao *sql.DB) *AuthRepository { //instancia AuthReposi
 
 
 
-func (r *AuthRepository) Create(a *Auth) error {
+func (r *AuthRepository) Create(a *model.Auth) error {
 	result, err := r.db.Exec(
 		`INSERT INTO auth (nome, email, senha, status)
 		 VALUES (?, ?, ?, ?)`,
@@ -40,7 +41,7 @@ func (r *AuthRepository) Create(a *Auth) error {
 	return nil
 }
 
-func (r *AuthRepository) SenhaBancoNaStruct(a *Auth) error {
+func (r *AuthRepository) SenhaBancoNaStruct(a *model.Auth) error {
 
 	err := r.db.QueryRow(
 
@@ -58,7 +59,7 @@ func (r *AuthRepository) SenhaBancoNaStruct(a *Auth) error {
 
 }
 
-func (r *AuthRepository) AuthLogin(a *Auth) error {
+func (r *AuthRepository) AuthLogin(a *model.Auth) error {
 	
 	err := r.SenhaBancoNaStruct(a)
 

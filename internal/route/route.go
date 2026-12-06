@@ -11,9 +11,9 @@ import (
 
 func RegisterRoutes(router *gin.Engine, db *sql.DB) {
 	// Monta as dependências do Auth
-	authRepo := repository.NewAuthRepository(db)
-	authService := service.NewAuthService(authRepo)
-	authHandler := handler.NewAuthHandler(authService)
+	authRepo := repository.NewAuthRepository(db) //entrega o banco para o repositório
+	authService := service.NewAuthService(authRepo) //entrega o reposítório para a service
+	authHandler := handler.NewAuthHandler(authService) //entrega a service para a handler
 
 	// Registra os grupos de rotas
 	RegisterAuthRoutes(router, authHandler)

@@ -3,6 +3,7 @@ package main
 import (
 	"condominei/internal/database"
 	"condominei/internal/route"
+	"condominei/internal/session"
 	"database/sql"
 	"log"
 
@@ -18,10 +19,16 @@ func main() {
 	router.LoadHTMLGlob("templates/**/*.html")
 	router.Static("/static", "./static")
 
-	// Centraliza todas as rotas (inclusive Auth e Home) dentro de internal/routes
-	route.RegisterRoutes(router, db)
+	// Primeiro configura as sessões, antes de registrar as rotas
+	session.Setup(router)
+	
+	route.RegisterRoutes(router, db)	
+
+	
 
 	router.Run(":8000")
+
+	
 }
 
 func Conn() *sql.DB {
@@ -32,3 +39,5 @@ func Conn() *sql.DB {
 
 	return db
 }
+
+

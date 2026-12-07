@@ -2,6 +2,7 @@ package main
 
 import (
 	"condominei/internal/database"
+	"condominei/internal/middleware"
 	"condominei/internal/route"
 	"condominei/internal/session"
 	"database/sql"
@@ -19,10 +20,14 @@ func main() {
 	router.LoadHTMLGlob("templates/**/*.html")
 	router.Static("/static", "./static")
 
-	// Primeiro configura as sessões, antes de registrar as rotas
+	// Primeiro configura as sessões e o csrf, antes de registrar as rotas
 	session.Setup(router)
+	router.Use(middleware.CSRF())
 	
 	route.RegisterRoutes(router, db)	
+
+	
+	
 
 	
 

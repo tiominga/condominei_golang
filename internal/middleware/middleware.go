@@ -1,7 +1,7 @@
 package middleware
 
 import (
-	"fmt"
+	"net/http"
 
 	"github.com/gin-contrib/sessions"
 	"github.com/gin-gonic/gin"
@@ -10,19 +10,19 @@ import (
 
 
 
-func Logado(c *gin.Context) uint64{
+func AuthRequired() gin.HandlerFunc {
+	return func(c *gin.Context) {
+		session := sessions.Default(c)
+		if id, ok := session.Get("user_id").(uint64); ok && id > 0 {
+			c.Set("user_id", id)
+			c.Next()
+			return
+		}
+		c.Redirect(http.StatusFound, "/login")
+		c.Abort()
+	}
+}
 
-   session := sessions.Default(c)
-   userID := session.Get("user_id")	
-
-   fmt.Printf("DEBUG SESSAO -> valor: %v | tipo: %T\n", userID, userID)
-
-   if id, ok := userID.(uint64); ok{ //se userID for mesmo uint ok é true e id recebe o valor, se ok é true retrn id 
-
-		return id
-
-   }
-
-   return 0
-
-} 
+func GetUserID(c *gin.Context) uint64 {
+	return c.GetUint64("user_id")
+}

@@ -1,7 +1,6 @@
 package handler
 
 import (
-	"condominei/internal/middleware"
 	"condominei/internal/model"
 	"fmt"
 
@@ -37,9 +36,10 @@ func Login(c *gin.Context) {
 
 func Reset(c *gin.Context){
 
-	if middleware.Logado(c) != 0{
+	fmt.Println(c.GetUint64("user_id"))
+
 	c.HTML(200,"auth/reset.html",nil)
-	}
+	
 
 }
 

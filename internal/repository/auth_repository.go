@@ -13,6 +13,24 @@ func NewAuthRepository(conexao *sql.DB) *AuthRepository {
 	return &AuthRepository{db: conexao}
 }
 
+//EmailExists retorna 1 caso o email exista e 0 caso não exista.
+func (r *AuthRepository) EmailExists(a *model.Auth) (int,error){
+	var tot int
+
+	err := r.db.QueryRow(
+		`SELECT count(id) as tot FROM auth WHERE email = ?`,
+		a.Email,
+	).Scan(&tot)
+
+	if err != nil {
+
+		return 1,err
+	}
+
+	return tot,nil
+
+}
+
 func (r *AuthRepository) Create(a *model.Auth) error {
 	result, err := r.db.Exec(
 		`INSERT INTO auth (nome, email, senha, status)

@@ -10,12 +10,12 @@ import (
 )
 
 func RegisterRoutes(router *gin.Engine, db *sql.DB) {
-	// Monta as dependências do Auth
-	authRepo := repository.NewAuthRepository(db) //entrega o banco para o repositório
-	authService := service.NewAuthService(authRepo) //entrega o reposítório para a service
-	authHandler := handler.NewAuthHandler(authService) //entrega a service para a handler
+	// Monta as dependências do Auth, deixa cada strc disponível pra ser chamada dentro de seu respectivo pacote, já interligados 
+	repAuth := repository.NewAuthRepository(db) //instancia o repositório e coloca o db nele (db que está no main.go e este arquivo é um "include" nele)
+	svcAuth := service.NewAuthService(repAuth) //instancia o service e coloca a instância da linha acima no service, ligando repositorio e service
+	hdlAuth := handler.NewAuthHandler(svcAuth) //instancia a handler e joga dentro dela a instância do service, ligando handler com service
 
 	// Registra os grupos de rotas
-	RegisterAuthRoutes(router, authHandler)
+	RegisterAuthRoutes(router, hdlAuth)
 	RegisterHomeRoutes(router)
 }

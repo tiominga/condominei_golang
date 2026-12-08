@@ -28,6 +28,21 @@ func (s *AuthService) Insert(a *model.Auth) error {
 	return s.repo.Create(a)
 }
 
+//EmailExists retorna 1 caso o email exista e 0 caso não exista.
+func (s *AuthService) EmailExists(a *model.Auth) (int,error) {
+	
+	tem_email,err := s.repo.EmailExists(a) 
+
+	if err != nil{
+
+		return 1,err
+
+	}
+
+	return tem_email,nil
+
+}
+
 
 func (s *AuthService) ServLogin(a *model.Auth) error {
 	if err := s.repo.FindByEmail(a); err != nil {

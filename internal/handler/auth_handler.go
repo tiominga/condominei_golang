@@ -97,7 +97,9 @@ func (h *AuthHandler) HandLogin(c *gin.Context) {
 
 	mensagem := fmt.Sprintf("login encontrado. Bem vindo. %v", session.Get("user_id"))
 
-	c.HTML(200, "auth/login.html", gin.H{
+	c.Redirect(302, "/dashboard")
+
+	c.HTML(200, "dashboard/index.html", gin.H{
 		"Mensagem": mensagem,
 	})
 }

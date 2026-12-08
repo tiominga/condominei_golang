@@ -19,6 +19,7 @@ type Auth struct {
 }
 
 func (a Auth) ValidarAuth() error {
+	
 	if strings.TrimSpace(a.Email) == "" {
 		return errors.New("o e-mail é obrigatório")
 	}

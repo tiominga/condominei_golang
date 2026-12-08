@@ -18,4 +18,5 @@ func RegisterRoutes(router *gin.Engine, db *sql.DB) {
 	// Registra os grupos de rotas
 	RegisterAuthRoutes(router, hdlAuth)
 	RegisterHomeRoutes(router)
+	
 }

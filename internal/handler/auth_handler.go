@@ -55,7 +55,9 @@ func (h *AuthHandler) AddUser(c *gin.Context) {
 		return
 	}
 
-	tem_email, err := h.service.EmailExists(stc_auth)
+	
+
+	err := h.service.Insert(stc_auth)
 	if err != nil {
 		c.HTML(400, "auth/create.html", gin.H{
 			"Mensagem": err.Error(),
@@ -63,23 +65,9 @@ func (h *AuthHandler) AddUser(c *gin.Context) {
 		return
 	}
 
-	if tem_email > 0 {
-		c.HTML(400, "auth/create.html", gin.H{
-			"Mensagem": "Email já existe",
-		})
-		return
-	}
-
-	err = h.service.Insert(stc_auth)
-	if err != nil {
-		c.HTML(400, "auth/create.html", gin.H{
-			"Mensagem": err.Error(),
-		})
-		return
-	}
-
-	c.HTML(200, "auth/create.html", gin.H{
-		"Mensagem": "Cadastro realizado com sucesso",
+	c.HTML(200, "auth/login.html", gin.H{
+		"Mensagem": "Cadastro realizado com sucesso.",
+		
 	})
 }
 

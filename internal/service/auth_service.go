@@ -18,6 +18,23 @@ func NewAuthService(repo *repository.AuthRepository) *AuthService {
 
 
 func (s *AuthService) Insert(a *model.Auth) error {
+
+	if err := a.ValidarAuth(); err != nil {
+		return err
+	}
+
+	EmailJaExiste,err := s.repo.EmailExists(a)
+
+	if err != nil{
+		return errors.New("Erro ao verificar e-mail")		
+	}
+
+	if EmailJaExiste == 1{
+
+		return errors.New("Este email já existe")
+
+	}
+
 	// Gera o hash da senha antes de mandar para o repository salvar no banco
 	hash, err := bcrypt.GenerateFromPassword([]byte(a.Senha), bcrypt.DefaultCost)
 	if err != nil {
@@ -28,20 +45,7 @@ func (s *AuthService) Insert(a *model.Auth) error {
 	return s.repo.Create(a)
 }
 
-//EmailExists retorna 1 caso o email exista e 0 caso não exista.
-func (s *AuthService) EmailExists(a *model.Auth) (int,error) {
-	
-	tem_email,err := s.repo.EmailExists(a) 
 
-	if err != nil{
-
-		return 1,err
-
-	}
-
-	return tem_email,nil
-
-}
 
 
 func (s *AuthService) ServLogin(a *model.Auth) error {

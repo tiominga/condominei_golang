@@ -3,6 +3,7 @@ package database
 import (
 	"database/sql"
 	"fmt"
+	"log"
 	"os"
 
 	_ "github.com/go-sql-driver/mysql"
@@ -22,17 +23,26 @@ func Connect() (*sql.DB, error) {
 	)
 
 
-db, err := sql.Open(os.Getenv("DB_DRIVER"), dsn)
+	db, err := sql.Open(os.Getenv("DB_DRIVER"), dsn)
+		if err != nil {
+			return nil, err
+		}
+
+		if err := db.Ping(); err != nil {
+			db.Close()
+			return nil, err
+		}
+
+		return db, nil
+}
+
+func MustConnect() *sql.DB {
+	db, err := Connect()
 	if err != nil {
-		return nil, err
+		log.Fatal(err)
 	}
 
-	if err := db.Ping(); err != nil {
-		db.Close()
-		return nil, err
-	}
-
-	return db, nil
+	return db
 }
 
 

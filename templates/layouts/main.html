@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Condominei - Gestão de condomínios">
+    <title>{{block "title" .}}Condominei{{end}}</title>
+
+    <link rel="stylesheet" href="/static/css/layouts/main.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-brand">
+                <a href="/dashboard" class="brand">
+                    <span class="brand-mark">C</span>
+                    <span class="brand-name">condominei</span>
+                </a>
+
+                <button class="collapse-button" id="collapseButton" aria-label="Recolher menu">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+
+                <div class="nav-section">
+                    <span class="nav-label">PRINCIPAL</span>
+
+                    <a href="/dashboard" class="nav-item {{if eq .MenuAtivo "dashboard"}}active{{end}}" title="Visão geral">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="8" height="8" rx="1"/>
+                            <rect x="13" y="3" width="8" height="5" rx="1"/>
+                            <rect x="13" y="10" width="8" height="11" rx="1"/>
+                            <rect x="3" y="13" width="8" height="8" rx="1"/>
+                        </svg>
+                        <span>Visão geral</span>
+                    </a>
+
+                    <a href="/unidades" class="nav-item {{if eq .MenuAtivo "unidades"}}active{{end}}" title="Unidades">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V5l7-3 7 3v16M9 9h1m4 0h1m-6 4h1m4 0h1m-5 8v-4h4v4"/>
+                        </svg>
+                        <span>Unidades</span>
+                    </a>
+
+                    <a href="/moradores" class="nav-item {{if eq .MenuAtivo "moradores"}}active{{end}}" title="Moradores">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M2 21v-2a7 7 0 0 1 14 0v2M19 8a4 4 0 0 1 0 8m3 5v-2a7 7 0 0 0-4-6.3"/>
+                        </svg>
+                        <span>Moradores</span>
+                    </a>
+
+                    <a href="/ocorrencias" class="nav-item {{if eq .MenuAtivo "ocorrencias"}}active{{end}}" title="Ocorrências">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 9v4m0 4h.01M10.3 3.9 1.8 18.5A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.5L13.7 3.9a2 2 0 0 0-3.4 0Z"/>
+                        </svg>
+                        <span>Ocorrências</span>
+                    </a>
+
+                    <a href="/manutencoes" class="nav-item {{if eq .MenuAtivo "manutencoes"}}active{{end}}" title="Manutenções">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3 3.7-3.7Z"/>
+                        </svg>
+                        <span>Manutenções</span>
+                    </a>
+
+                    <a href="/reservas" class="nav-item {{if eq .MenuAtivo "reservas"}}active{{end}}" title="Reservas">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="17" rx="2"/>
+                            <path d="M16 2v4M8 2v4M3 10h18"/>
+                        </svg>
+                        <span>Reservas</span>
+                    </a>
+
+                    <a href="/documentos" class="nav-item {{if eq .MenuAtivo "documentos"}}active{{end}}" title="Documentos">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                            <path d="M14 2v6h6M8 13h8m-8 4h8"/>
+                        </svg>
+                        <span>Documentos</span>
+                    </a>
+                </div>
+
+                <div class="nav-section">
+                    <span class="nav-label">ADMINISTRAÇÃO</span>
+
+                    <a href="/usuarios" class="nav-item {{if eq .MenuAtivo "usuarios"}}active{{end}}" title="Usuários">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 21a8 8 0 0 1 16 0"/>
+                        </svg>
+                        <span>Usuários</span>
+                    </a>
+
+                    <a href="/configuracoes" class="nav-item {{if eq .MenuAtivo "configuracoes"}}active{{end}}" title="Configurações">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a8 8 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1 0 1.7Z"/>
+                        </svg>
+                        <span>Configurações</span>
+                    </a>
+                </div>
+
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-avatar">A</div>
+
+                <div class="user-info">
+                    <strong>Administrador</strong>
+                    <small>Minha conta</small>
+                </div>
+
+                <a href="/logout" class="logout-button" title="Sair">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4m7 14 5-5-5-5m5 5H9"/>
+                    </svg>
+                </a>
+            </div>
+
+        </aside>
+
+        <div class="main-wrapper">
+
+            <header class="topbar">
+
+                <button class="mobile-menu-button" id="mobileMenuButton" aria-label="Abrir menu">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+
+                <div class="topbar-title">
+                    <span>Condominei</span>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="notification-button" aria-label="Notificações">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>
+                        </svg>
+                    </button>
+
+                    <div class="topbar-user">
+                        <div class="user-avatar">A</div>
+                        <span>Administrador</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <main class="main-content">
+                {{block "body" .}}{{end}}
+            </main>
+
+        </div>
+
+    </div>
+
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+        const collapseButton = document.getElementById("collapseButton");
+        const mobileMenuButton = document.getElementById("mobileMenuButton");
+
+        function isMobile() {
+            return window.innerWidth <= 768;
+        }
+
+        collapseButton.addEventListener("click", () => {
+            if (!isMobile()) {
+                document.body.classList.toggle("sidebar-collapsed");
+            }
+        });
+
+        function openMobileMenu() {
+            sidebar.classList.add("mobile-open");
+            overlay.classList.add("visible");
+            document.body.classList.add("menu-open");
+        }
+
+        function closeMobileMenu() {
+            sidebar.classList.remove("mobile-open");
+            overlay.classList.remove("visible");
+            document.body.classList.remove("menu-open");
+        }
+
+        mobileMenuButton.addEventListener("click", openMobileMenu);
+        overlay.addEventListener("click", closeMobileMenu);
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeMobileMenu();
+            }
+        });
+    </script>
+    {{block "scripts" .}}{{end}}
+</body>
+</html>

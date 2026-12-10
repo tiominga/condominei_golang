@@ -1,0 +1,118 @@
+
+{{define "title"}}Teste DataTables — Condominei{{end}}
+
+{{define "body"}}
+<div class="page-heading">
+    <div>
+        <h1>Teste DataTables</h1>
+        <p>Testando tabela, pesquisa e paginação.</p>
+    </div>
+</div>
+
+<div class="dashboard-panel" style="padding: 24px;">
+
+    <div class="panel-header">
+        <div>
+            <h2>Condomínios</h2>
+            <p>Registros fictícios para teste</p>
+        </div>
+
+        <button class="btn btn-primary">
+            Novo condomínio
+        </button>
+    </div>
+
+    <div class="table-responsive">
+        <table id="gridCondominios"
+               class="table table-striped table-hover align-middle">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Condomínio</th>
+                    <th>Cidade</th>
+                    <th>Unidades</th>
+                    <th>Status</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Residencial Sol</td>
+                    <td>Laguna</td>
+                    <td>48</td>
+                    <td>Ativo</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary">Editar</button>
+                        <button class="btn btn-sm btn-danger">Excluir</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>2</td>
+                    <td>Residencial Mar</td>
+                    <td>Imbituba</td>
+                    <td>32</td>
+                    <td>Ativo</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary">Editar</button>
+                        <button class="btn btn-sm btn-danger">Excluir</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>3</td>
+                    <td>Residencial Jardim</td>
+                    <td>Tubarão</td>
+                    <td>64</td>
+                    <td>Ativo</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary">Editar</button>
+                        <button class="btn btn-sm btn-danger">Excluir</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>4</td>
+                    <td>Edifício Atlântico</td>
+                    <td>Laguna</td>
+                    <td>24</td>
+                    <td>Inativo</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary">Editar</button>
+                        <button class="btn btn-sm btn-danger">Excluir</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>5</td>
+                    <td>Residencial das Flores</td>
+                    <td>Jaguaruna</td>
+                    <td>40</td>
+                    <td>Ativo</td>
+                    <td>
+                        <button class="btn btn-sm btn-primary">Editar</button>
+                        <button class="btn btn-sm btn-danger">Excluir</button>
+                    </td>
+                </tr>
+            </tbody>
+
+        </table>
+    </div>
+</div>
+{{end}}
+
+{{define "scripts"}}
+<script>
+    new DataTable('#gridCondominios', {
+        pageLength: 10,
+        ordering: true,
+        searching: true,
+        language: {
+            url: 'https://cdn.datatables.net/plug-ins/2.3.4/i18n/pt-BR.json'
+        }
+    });
+</script>
+{{end}}

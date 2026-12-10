@@ -8,6 +8,6 @@ import (
 
 func RegisterDashboardRoutes(router *gin.Engine){
 
-	router.GET("/dashboar",handler.Dashboard)
+	router.GET("/dashboard",handler.Dashboard)
 
 }

@@ -1,6 +1,7 @@
 package model
 
 import (
+	"condominei/internal/validation"
 	"errors"
 	"net/mail"
 	"strings"
@@ -29,8 +30,11 @@ type Condominio struct{
     AtualizadoEm time.Time `json:"atualizado_em"`
 }
 
-func (c Condominio) validarCondominio() error{
+func (c *Condominio) ValidarCondominio() error{
 
+	c.CNPJ = validation.NumbersJust(c.CNPJ) 
+
+	c.CEP = validation.NumbersJust(c.CEP)
 
 	if strings.TrimSpace(c.Nome) == ""{
 
@@ -47,7 +51,13 @@ func (c Condominio) validarCondominio() error{
 	
 	if strings.TrimSpace(c.CNPJ) != "" && len(strings.TrimSpace(c.CNPJ)) != 14{
 
-		return errors.New("O cnpj precisa ter 14 dígitos")
+		return errors.New("O CNPJ precisa ter 14 dígitos")
+
+	}
+
+	if validation.IsValidCNPJ(c.CNPJ) == false{
+
+		return errors.New("O CNPJ é inválido.")
 
 	}
 

@@ -1,0 +1,153 @@
+```html
+{{define "title"}}Cadastrar condomínio — Condominei{{end}}
+
+{{define "styles"}}
+<link rel="stylesheet" href="/static/css/condominio/create.css">
+{{end}}
+
+{{define "body"}}
+
+{{if .Mensagem}}
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div class="toast show text-bg-primary" role="alert">
+        <div class="toast-header text-bg-primary">
+            <strong class="me-auto">Condominei</strong>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
+        </div>
+        <div class="toast-body">
+            {{.Mensagem}}
+        </div>
+    </div>
+</div>
+{{end}}
+
+<div class="condominio-page">
+
+    <div class="condominio-card">
+
+        <div class="condominio-header">
+            <span class="condominio-eyebrow">CADASTRO</span>
+            <h2>Cadastrar condomínio</h2>
+            <p>Preencha as informações para cadastrar um novo condomínio.</p>
+        </div>
+
+        {{if .Erro}}
+            <div class="condominio-errors">
+                {{.Erro}}
+            </div>
+        {{end}}
+
+        <form method="POST" action="/condominio/create">
+
+            <div class="condominio-section">
+                <h3>Dados do condomínio</h3>
+            </div>
+
+            <div class="condominio-grid">
+
+                <div class="condominio-field">
+                    <label for="nome">Nome do condomínio</label>
+                    <input type="text" id="nome" name="nome" value="{{.Condominio.Nome}}"
+                        placeholder="Ex.: Residencial Jardim das Flores" required>
+                </div>
+
+                <div class="condominio-field">
+                    <label for="razao_social">Razão social</label>
+                    <input type="text" id="razao_social" name="razao_social" value="{{.Condominio.RazaoSocial}}"
+                        placeholder="Razão social do condomínio">
+                </div>
+
+                <div class="condominio-field">
+                    <label for="cnpj">CNPJ</label>
+                    <input type="text" id="cnpj" name="cnpj" value="{{.Condominio.CNPJ}}"
+                        placeholder="00.000.000/0000-00">
+                </div>
+
+                <div class="condominio-field">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" value="{{.Condominio.Email}}"
+                        placeholder="contato@condominio.com.br">
+                </div>
+
+                <div class="condominio-field">
+                    <label for="telefone">Telefone</label>
+                    <input type="tel" id="telefone" name="telefone" value="{{.Condominio.Telefone}}"
+                        placeholder="(00) 00000-0000">
+                </div>
+
+            </div>
+
+            <div class="condominio-section">
+                <h3>Endereço</h3>
+            </div>
+
+            <div class="condominio-grid">
+
+                <div class="condominio-field">
+                    <label for="cep">CEP</label>
+                    <input type="text" id="cep" name="cep" value="{{.Condominio.CEP}}"
+                        placeholder="00000-000">
+                </div>
+
+                <div class="condominio-field">
+                    <label for="endereco">Endereço</label>
+                    <input type="text" id="endereco" name="endereco" value="{{.Condominio.Endereco}}"
+                        placeholder="Rua, avenida, etc." required>
+                </div>
+
+                <div class="condominio-field">
+                    <label for="numero">Número</label>
+                    <input type="text" id="numero" name="numero" value="{{.Condominio.Numero}}"
+                        placeholder="Número">
+                </div>
+
+                <div class="condominio-field">
+                    <label for="complemento">Complemento</label>
+                    <input type="text" id="complemento" name="complemento" value="{{.Condominio.Complemento}}"
+                        placeholder="Complemento">
+                </div>
+
+                <div class="condominio-field">
+                    <label for="bairro">Bairro</label>
+                    <input type="text" id="bairro" name="bairro" value="{{.Condominio.Bairro}}"
+                        placeholder="Bairro" required>
+                </div>
+
+                <div class="condominio-field">
+                    <label for="cidade">Cidade</label>
+                    <input type="text" id="cidade" name="cidade" value="{{.Condominio.Cidade}}"
+                        placeholder="Cidade" required>
+                </div>
+
+                <div class="condominio-field">
+                    <label for="estado">Estado</label>
+                    <input type="text" id="estado" name="estado" value="{{.Condominio.Estado}}"
+                        placeholder="UF" maxlength="2" required>
+                </div>
+
+            </div>
+
+            <div class="condominio-section">
+                <h3>Informações adicionais</h3>
+            </div>
+
+            <div class="condominio-field">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" name="observacoes" value="{{.Condominio.Observacoes}}"
+                    placeholder="Informações adicionais sobre o condomínio"
+                    rows="4"></textarea>
+            </div>
+
+            <div class="condominio-actions">
+                <button type="submit">Cadastrar condomínio</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{{end}}
+
+

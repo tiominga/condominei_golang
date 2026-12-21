@@ -1,0 +1,177 @@
+/* Página */
+.condominio-page {
+    width: 100%;
+    max-width: 1050px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+/* Cartão */
+.condominio-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 35px 40px;
+    border: 1px solid #e8edf2;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+/* Cabeçalho */
+.condominio-header {
+    margin-bottom: 30px;
+}
+
+.condominio-eyebrow {
+    display: block;
+    color: #527ba5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.condominio-header h2 {
+    color: #173b67;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.condominio-header p {
+    color: #7a8795;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Seções */
+.condominio-section {
+    margin: 30px 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e5eaf0;
+}
+
+.condominio-section h3 {
+    color: #173b67;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Grid de campos */
+.condominio-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Campos */
+.condominio-field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.condominio-field label {
+    color: #34465a;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.condominio-field input,
+.condominio-field textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce2e9;
+    border-radius: 8px;
+    background: #fff;
+    color: #26384a;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.condominio-field input {
+    height: 46px;
+}
+
+.condominio-field textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.condominio-field input:focus,
+.condominio-field textarea:focus {
+    border-color: #3979ba;
+    box-shadow: 0 0 0 3px rgba(57, 121, 186, 0.12);
+}
+
+.condominio-field input::placeholder,
+.condominio-field textarea::placeholder {
+    color: #aab4c0;
+}
+
+/* Botão */
+.condominio-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+}
+
+.condominio-actions button {
+    min-width: 220px;
+    height: 48px;
+    padding: 0 25px;
+    border: none;
+    border-radius: 8px;
+    background: #173b67;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.condominio-actions button:hover {
+    background: #24558b;
+}
+
+/* Erros */
+.condominio-errors {
+    padding: 13px 15px;
+    margin-bottom: 22px;
+    border-radius: 8px;
+    background: #fff0f0;
+    border: 1px solid #f2cccc;
+    color: #b42318;
+    font-size: 13px;
+}
+
+/* Responsividade */
+@media (max-width: 650px) {
+
+    .condominio-page {
+        margin: 15px auto;
+        padding: 0 12px;
+    }
+
+    .condominio-card {
+        padding: 25px 20px;
+    }
+
+    .condominio-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .condominio-header h2 {
+        font-size: 23px;
+    }
+
+    .condominio-actions {
+        justify-content: stretch;
+    }
+
+    .condominio-actions button {
+        width: 100%;
+    }
+}

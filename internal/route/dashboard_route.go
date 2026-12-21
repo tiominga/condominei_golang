@@ -9,5 +9,6 @@ import (
 func RegisterDashboardRoutes(router *gin.Engine){
 
 	router.GET("/dashboard",handler.Dashboard)
+	router.GET("/tabela_teste",handler.DashboardTable)
 
 }

@@ -8,14 +8,14 @@ import (
 )
 
 type Auth struct {
-    ID        uint64
-	Nome 	  string	
-    Email     string
-    Senha     string
-	SenhaBanco string
-    Status    int	
-    CreatedAt time.Time
-    UpdatedAt time.Time
+    ID        uint64	`json:"id"`
+	Nome 	  string	`json:"nome"`	
+    Email     string	`json:"email"`
+    Senha     string	`json:"-"`
+	SenhaBanco string	`json:"-"`
+    Status    int		`json:"status"`
+	CreatedAt time.Time	`json:"created_at"`
+    UpdatedAt time.Time	`json:"updated_at"`
 }
 
 func (a Auth) ValidarAuth() error {

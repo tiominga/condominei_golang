@@ -10,3 +10,13 @@ func Dashboard(c *gin.Context) {
 	})
 }
 
+func DashboardTable(c *gin.Context){
+
+	c.HTML(200, "dashboard/index_table.html", gin.H{
+
+		"MenuAtivo": "dashboard",
+
+	})
+
+}
+

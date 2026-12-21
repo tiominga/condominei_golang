@@ -21,6 +21,18 @@
 </head>
 <body>
 
+    {{if .Mensagem}}
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div class="toast text-bg-primary" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header text-bg-primary">
+                <strong class="me-auto">Condominei</strong>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast" aria-label="Fechar"></button>
+            </div>
+            <div class="toast-body">{{.Mensagem}}</div>
+        </div>
+    </div>
+    {{end}}
+
     <div class="app">
 
         <div class="sidebar-overlay" id="sidebarOverlay"></div>
@@ -232,7 +244,17 @@
     <!-- Integração DataTables com Bootstrap 5 -->
     <script src="https://cdn.datatables.net/2.3.4/js/dataTables.bootstrap5.min.js"></script>
 
+    <!-- Bootstrap JS (toast, menus e componentes interativos) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
     {{block "scripts" .}}{{end}}
+    {{if .Mensagem}}
+    <script>
+      document.querySelectorAll(".toast").forEach((element) => {
+        bootstrap.Toast.getOrCreateInstance(element, { delay: 8000 }).show();
+      });
+    </script>
+    {{end}}
 
 </body>
 </html>

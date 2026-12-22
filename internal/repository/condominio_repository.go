@@ -78,9 +78,9 @@ func (r *CondominioRepository) Create(c *model.Condominio) error{
 
 }
 
-func (r *CondominioRepository) list() ([]model.Condominio,error){ 
+func (r *CondominioRepository) List() ([]model.Condominio,error){ 
 
-	var condominios []model.Condominio
+	var arr_condominios []model.Condominio
 
 	query := `
 		SELECT id, nome, razao_social, cnpj, email, telefone,
@@ -126,19 +126,72 @@ func (r *CondominioRepository) list() ([]model.Condominio,error){
 		)
 
 
-		if err != nil {
-			return nil, err
-		}
+			if err != nil {
+				return nil, err
+			}
 
-		condominios = append(condominios, c)
-		}
+			arr_condominios = append(arr_condominios, c)
+	}
 
 		if err := rows.Err(); err != nil {
 			return nil, err
 		}
 
-		return condominios, nil
+		return arr_condominios, nil
 }
+
+func (r *CondominioRepository) Edit() (*model.Condominio,error){
+
+
+	query := `SELECT * FROM condominios where id=?`
+
+	rows,error := r.db.Query(query)
+
+	if error != nil {
+
+		return nil, error
+
+	}
+
+	defer rows.Close()
+
+	var c model.Condominio
+
+	for rows.Next(){
+
+		error = rows.Scan(
+
+
+			&c.ID,
+			&c.Nome,
+			&c.RazaoSocial,
+			&c.CNPJ,
+			&c.Email,
+			&c.Telefone,
+			&c.CEP,
+			&c.Endereco,
+			&c.Numero,
+			&c.Complemento,
+			&c.Bairro,
+			&c.Cidade,
+			&c.Estado,
+			&c.Observacoes,
+			&c.Status,
+			&c.CriadoEm,
+			&c.AtualizadoEm,
+
+		)
+
+
+	}
+
+	return c,nil
+
+
+
+
+
+} 
 
 
 		

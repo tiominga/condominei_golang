@@ -52,3 +52,25 @@ func (s *CondominioService) Insert(c *model.Condominio) error {
 
 	return s.repo.Create(c)
 }
+
+// DataTableResponse é o formato padrão que o DataTables consome com ajax.
+type DataTableResponse struct {
+	Data []model.Condominio `json:"data"`
+}
+
+// ListGrid busca todos os condomínios e devolve no formato pronto para o DataTables.
+func (s *CondominioService) ListGrid() (DataTableResponse, error) {
+	items, err := s.repo.List()
+	if err != nil {
+		return DataTableResponse{}, err
+	}
+
+	// Evita serializar "data": null quando a tabela estiver vazia (o DataTables exige []).
+	if items == nil {
+		items = []model.Condominio{}
+	}
+
+	return DataTableResponse{
+		Data: items,
+	}, nil
+}

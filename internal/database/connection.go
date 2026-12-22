@@ -14,7 +14,7 @@ func Connect() (*sql.DB, error) {
 	godotenv.Load(".env")
 
 	dsn := fmt.Sprintf(
-		"%s:%s@tcp(%s:%s)/%s",
+		"%s:%s@tcp(%s:%s)/%s?parseTime=true&loc=America%%2FSao_Paulo",		
 		os.Getenv("DB_USER"),
 		os.Getenv("DB_PASSWORD"),
 		os.Getenv("DB_HOST"),

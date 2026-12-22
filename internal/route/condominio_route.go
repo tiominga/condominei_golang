@@ -9,8 +9,10 @@ import (
 
 func RegisterCondominioRoutes(router *gin.Engine, hdl *handler.CondominioHandler){
 
-	router.GET("/condominios",hdl.Create)
-	router.POST("/condominio/create",hdl.Add)
+	router.GET("/condominios/create",hdl.Create)
+	router.POST("/condominios",hdl.Add)
+	router.GET("/condominios",hdl.List)
+	router.GET("/condominios/:id/editar",hdl.Edit)
 
 
 }

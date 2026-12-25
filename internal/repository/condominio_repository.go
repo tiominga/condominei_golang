@@ -140,27 +140,14 @@ func (r *CondominioRepository) List() ([]model.Condominio,error){
 		return arr_condominios, nil
 }
 
-func (r *CondominioRepository) Edit() (*model.Condominio,error){
+func (r *CondominioRepository) Edit(id int) (*model.Condominio,error){
 
 
-	query := `SELECT * FROM condominios where id=?`
-
-	rows,error := r.db.Query(query)
-
-	if error != nil {
-
-		return nil, error
-
-	}
-
-	defer rows.Close()
+	query := `SELECT * FROM condominios where id=?`	
 
 	var c model.Condominio
 
-	for rows.Next(){
-
-		error = rows.Scan(
-
+	err := r.db.QueryRow(query,id).Scan(
 
 			&c.ID,
 			&c.Nome,
@@ -180,16 +167,15 @@ func (r *CondominioRepository) Edit() (*model.Condominio,error){
 			&c.CriadoEm,
 			&c.AtualizadoEm,
 
-		)
+		)	
 
+	if err != nil{
+
+		return nil,err
 
 	}
 
-	return c,nil
-
-
-
-
+	return &c,nil
 
 } 
 

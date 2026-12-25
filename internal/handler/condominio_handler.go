@@ -4,6 +4,7 @@ import (
 	"condominei/internal/model"
 	"condominei/internal/service"
 	"net/http"
+	"strconv"
 
 	"github.com/gin-gonic/gin"
 )
@@ -74,4 +75,21 @@ func (h *CondominioHandler) ListGrid(c *gin.Context) {
 	}
 
 	c.JSON(http.StatusOK, grid)
+}
+
+func (h *CondominioHandler) Edit(c *gin.Context){
+
+	id, err := strconv.ParseUint(c.Param("id"), 10, 64)
+	if err != nil || id == 0 {
+		c.HTML(http.StatusBadRequest, "condominio/list.html", gin.H{"Erro": "ID inválido"})
+		return
+	}
+	m, err := h.service.GetByID(id)
+	if err != nil {
+		c.HTML(http.StatusNotFound, "condominio/list.html", gin.H{"Erro": err.Error()})
+		return
+	}
+	c.HTML(http.StatusOK, "condominio/edit.html", gin.H{"Condominio": m})
+
+	
 }

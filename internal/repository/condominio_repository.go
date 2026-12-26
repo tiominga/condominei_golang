@@ -3,6 +3,7 @@ package repository
 import (
 	"condominei/internal/model"
 	"database/sql"
+	"errors"
 	"fmt"
 )
 
@@ -178,6 +179,48 @@ func (r *CondominioRepository) Edit(id int) (*model.Condominio,error){
 	return &c,nil
 
 } 
+
+
+func (r *CondominioRepository) GetById(ID uint64) (*model.Condominio,error){
+
+
+	query := `select * from condominios where id = ?`
+
+	var c model.Condominio
+
+	err := r.db.QueryRow(query,ID).Scan(
+
+		&c.ID,
+		&c.Nome,
+		&c.RazaoSocial,
+		&c.CNPJ,
+		&c.Email,
+		&c.Telefone,
+		&c.CEP,
+		&c.Endereco,
+		&c.Numero,
+		&c.Complemento,
+		&c.Bairro,
+		&c.Cidade,
+		&c.Estado,
+		&c.Observacoes,
+		&c.Status,
+		&c.CriadoEm,
+		&c.AtualizadoEm,
+	)	
+	
+	
+	if err != nil{
+
+		return nil,errors.New("Erro ao retornar o Condomínio pelo id")
+	}
+
+
+	return &c,nil
+
+
+} 
+
 
 
 		

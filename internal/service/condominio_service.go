@@ -15,6 +15,21 @@ func NewCondominioService(repo *repository.CondominioRepository) *CondominioServ
 	return &CondominioService{repo: repo}
 }
 
+func (s *CondominioService) GetById(ID uint64) (* model.Condominio,error){
+
+	
+	c,err :=  s.repo.GetById(ID)
+
+	if err != nil{
+
+		return nil,errors.New("Id de condomínio inválido ou erro no servidor.")
+
+	}
+
+	return c,nil 
+
+}
+
 func (s *CondominioService) Insert(c *model.Condominio) error {
 	
 	if err := c.ValidarCondominio(); err != nil {
